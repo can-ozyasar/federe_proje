@@ -1,0 +1,59 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+venv/
+env/
+.venv/
+.env
+.env.local
+
+# Saved models / checkpoints
+saved_models/
+models/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.tflite
+
+# Images / image folders
+images/
+img/
+imgs/
+assets/images/
+datasets/images/
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.webp
+*.tif
+*.tiff
+*.ico
+
+# Notebooks
+.ipynb_checkpoints
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Packaging / build
+build/
+dist/
+*.egg-info
+
+# Caches / logs
+.pytest_cache/
+.cache/
+*.log
+.python-version
+
+# OS
+.DS_Store
+Thumbs.db
