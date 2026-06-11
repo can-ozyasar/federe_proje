@@ -2,11 +2,23 @@
 
 Federe öğrenme veya dağıtık modelleme senaryoları için Python tabanlı proje alanı.
 
-## Öne Çıkanlar
+## Bu Repo Ne İçin Var?
+Federe öğrenme ve dağıtık modelleme fikirlerini Python ile denemek için oluşturuldu.
+
+Bu README'nin amacı; repoya ilk kez gelen birinin projenin neden açıldığını, içinde ne bulunduğunu ve nereden başlaması gerektiğini hızlıca anlamasını sağlamaktır.
+
+## İçerik ve Kapsam
+Bu repoda öne çıkan içerikler şunlardır:
 - Python bağımlılık dosyası
 - Deneysel modelleme akışlarına uygun yapı
 - Dağıtık/federe yaklaşım araştırmaları için başlangıç
-- Kullanılan ana teknolojiler: Python
+- Python bağımlılıklarını tanımlayan requirements dosyası
+
+## Kimler İçin Faydalı?
+Proje fikrini, dosya yapısını ve geliştirme yönünü hızlıca anlamak isteyenler için hazırlanmıştır.
+
+## Kullanılan Teknolojiler
+- Python
 
 ## Kurulum
 ```bash
