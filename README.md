@@ -1,48 +1,40 @@
-# Federe Proje
+# Federe Öğrenme ile Cilt Lezyonu Sınıflandırma
 
-Federe öğrenme veya dağıtık modelleme senaryoları için Python tabanlı proje alanı.
+**TÜBİTAK 2209-A** kapsamında geliştirilen, hasta görüntülerini merkezi sunucuya taşımadan dağıtıktaki istemcilerde model eğitimi yapan **PyTorch + FastAPI** tabanlı federe öğrenme (Federated Learning) sistemi.
 
-## Bu Repo Ne İçin Var?
-Federe öğrenme ve dağıtık modelleme fikirlerini Python ile denemek için oluşturuldu.
+## Temel Mimari & Sonuçlar
 
-Bu README'nin amacı; repoya ilk kez gelen birinin projenin neden açıldığını, içinde ne bulunduğunu ve nereden başlaması gerektiğini hızlıca anlamasını sağlamaktır.
+- **Model & Eğitim:** İstemci düğümlerinde ImageNet ön-eğitimli **ResNet-18** modeli, `WeightedRandomSampler` ve veri artırma (döndürme, çevirme, renk kaydırma) ile yerel olarak eğitilir; sunucuda **FedAvg** ile küresel ağırlıklar birleştirilir (istemci tarafında FedProx yakınlık terimi `μ=0,01` destekli).
+- **Veri Seti & Performans:** HAM10000 cilt lezyonu veri seti üzerinde 2 sınıflı sınıflandırmada **`%84` doğruluk (accuracy)** ve **`0,85` F1** skoru elde edildi.
+- **Canlı İzleme:** `dashboard.py` üzerinden Streamlit + Plotly arayüzüyle tur bazlı kayıp/doğruluk metrikleri anlık takip edilir.
 
-## İçerik ve Kapsam
-Bu repoda öne çıkan içerikler şunlardır:
-- Python bağımlılık dosyası
-- Deneysel modelleme akışlarına uygun yapı
-- Dağıtık/federe yaklaşım araştırmaları için başlangıç
-- Python bağımlılıklarını tanımlayan requirements dosyası
+## Dosya Yapısı
 
-## Kimler İçin Faydalı?
-Proje fikrini, dosya yapısını ve geliştirme yönünü hızlıca anlamak isteyenler için hazırlanmıştır.
+- `server.py` — FastAPI tabanlı merkezi koordinatör (`FedAvg` ağırlık birleştirme, `metrics.csv` kaydı, global model dağıtımı)
+- `client.py` — İstemci eğitim düğümü (`--rank`, `--total-clients`, `--real-data`, `--data-path` parametreleri)
+- `common.py` — `ResNet-18` model tanımı, `SkinCancerDataset` sınıfı ve `torch.save`/`BytesIO` ağırlık serileştirme yardımcıları
+- `dashboard.py` — Streamlit & Plotly canlı eğitim izleme paneli
+- `evaluate.py` — Eğitilmiş küresel model için confusion matrix ve classification report üretimi
+- `create_report_charts.py` — Deney sonuçlarından görsel rapor grafikleri oluşturma
 
-## Kullanılan Teknolojiler
-- Python
+## Kurulum ve Çalıştırma
 
-## Kurulum
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Önemli Dosyalar
-- `requirements.txt`
-
-## Proje Yapısı
-- `Mahremiyet_mi,_Gelişim_mi_.mp4` - 1 dosya
-- `client.py` - 1 dosya
-- `common.py` - 1 dosya
-- `create_report_charts.py` - 1 dosya
-- `dashboard.py` - 1 dosya
-- `evaluate.py` - 1 dosya
-- `requirements.txt` - 1 dosya
-- `server.py` - 1 dosya
-
-## Geliştirme Notları
-- README içeriği, repodaki mevcut dosya yapısı ve proje açıklamasına göre düzenlenmiştir.
-- Yeni modül, veri seti veya servis eklendiğinde kurulum/çalıştırma bölümlerini güncelleyin.
-
-## Lisans
-Bu repoda açık bir lisans dosyası yoksa tüm haklar varsayılan olarak proje sahibine aittir. Paylaşım veya kullanım koşulları için repo sahibine danışın.
+1. **Merkezi sunucuyu başlatın:**
+   ```bash
+   python server.py --min-clients 2 --experiment-name deneme_1 --port 8000
+   ```
+2. **İstemcileri çalıştırın (ayrı terminallerde):**
+   ```bash
+   python client.py --rank 0 --total-clients 2 --server http://localhost:8000
+   python client.py --rank 1 --total-clients 2 --server http://localhost:8000
+   ```
+3. **Canlı paneli açın:**
+   ```bash
+   streamlit run dashboard.py
+   ```
